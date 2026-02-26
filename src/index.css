@@ -1,0 +1,172 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 25%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 160 10% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 160 10% 15%;
+
+    /* GREEN COAST - Verde escuro da logo */
+    --primary: 100 100% 30%;        /* #339900 - verde escuro da logo */
+    --primary-foreground: 0 0% 100%;  /* branco para contraste */
+    --primary-light: 100 100% 40%;
+    --primary-dark: 100 100% 20%;
+  
+    /* GREEN COAST - Verde claro da logo */
+    --secondary: 100 60% 50%;        /* #66CC33 - verde claro da logo */
+    --secondary-foreground: 0 0% 0%;  /* preto para contraste */
+    --secondary-light: 100 60% 60%;
+    --secondary-dark: 100 60% 35%;
+
+    /* Gold - Accent/CTAs */
+    --accent: 43 74% 49%;
+    --accent-foreground: 160 10% 15%;
+    --accent-light: 43 90% 60%;
+
+    /* Muted - Soft Grays */
+    --muted: 160 5% 96%;
+    --muted-foreground: 160 10% 45%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 160 15% 90%;
+    --input: 160 15% 90%;
+    --ring: 160 84% 39%;
+
+    --radius: 0.75rem;
+
+    /* Glassmorphism */
+    --glass-bg: 0 0% 100% / 0.7;
+    --glass-border: 160 20% 95%;
+    
+    /* Gradients - GREEN COAST Logo Colors */
+    --primary-gradient: linear-gradient(135deg, #339900, #66CC33);
+    --gradient-hero: linear-gradient(135deg, hsl(100 100% 30% / 0.9) 0%, hsl(100 60% 50% / 0.85) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(43 74% 49%) 0%, hsl(43 90% 60%) 100%);
+    
+    /* Shadows - GREEN COAST Colors */
+    --shadow-sm: 0 2px 8px hsl(100 100% 30% / 0.08);
+    --shadow-md: 0 4px 16px hsl(100 100% 30% / 0.12);
+    --shadow-lg: 0 8px 32px hsl(100 100% 30% / 0.16);
+    --shadow-xl: 0 16px 48px hsl(100 100% 30% / 0.2);
+    --shadow-glow: 0 0 32px hsl(100 100% 30% / 0.3);
+  }
+
+  .dark {
+    --background: 160 15% 8%;
+    --foreground: 0 0% 98%;
+
+    --card: 160 15% 10%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 160 15% 10%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 100 100% 35%;        /* Verde escuro mais claro para modo escuro */
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 100 100% 50%;
+    --primary-dark: 100 100% 25%;
+
+    --secondary: 100 60% 55%;        /* Verde claro mais brilhante para modo escuro */
+    --secondary-foreground: 0 0% 0%;
+    --secondary-light: 100 60% 65%;
+
+    --accent: 43 74% 49%;
+    --accent-foreground: 160 10% 15%;
+    --accent-light: 43 90% 60%;
+
+    --muted: 160 10% 15%;
+    --muted-foreground: 160 5% 60%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 160 10% 20%;
+    --input: 160 10% 20%;
+    --ring: 100 100% 35%;
+
+    --glass-bg: 160 15% 10% / 0.7;
+    --glass-border: 160 10% 20%;
+    
+    --shadow-sm: 0 2px 8px hsl(0 0% 0% / 0.3);
+    --shadow-md: 0 4px 16px hsl(0 0% 0% / 0.4);
+    --shadow-lg: 0 8px 32px hsl(0 0% 0% / 0.5);
+    --shadow-xl: 0 16px 48px hsl(0 0% 0% / 0.6);
+    --shadow-glow: 0 0 32px hsl(100 100% 35% / 0.5);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+}
+
+/* Utility Classes */
+@layer utilities {
+  .glass {
+    @apply bg-white/70 backdrop-blur-md border border-border;
+  }
+  
+  .glass-dark {
+    @apply bg-background/70 backdrop-blur-md border border-border;
+  }
+
+  .gradient-primary {
+    background: var(--primary-gradient);
+  }
+  
+  .bg-gradient-primary {
+    background: var(--primary-gradient);
+  }
+
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .gradient-accent {
+    background: var(--gradient-accent);
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--primary-gradient);
+  }
+
+  .fade-in-section {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), 
+                transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .fade-in-section.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
